@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## v1.0.2 (2026-12-03)
+
+* **Template Escaping & URL Validation**: Properly escape admin-configured header/footer text and titles in `templates/barragovbr.mustache` and `templates/theme_boost/footer.mustache` (using `format_string(..., true, ['escape' => false])` with Mustache `{{ }}`), validate header and footer column URLs with `PARAM_URL`, and set `PARAM_TEXT` on `govbr_header_sign`.
+* **Fatal Error Rendering**: Fix double HTML-escaping of fatal error messages in `export_fatal_error_context()`, and safely normalize/validate `continuelink` and `moreinfourl` with `{{ }}` escaping in `templates/fatal_error.mustache`.
+* **Logo Caching & Query Optimization**: Use `theme_config::setting_file_url()` for `footer_logo`, pass `theme_get_revision()` for `footer_custom_signature_logo`, and cache resolved logo URLs per request to avoid duplicate file queries.
+* **Footer Layout & Drawers**: Fix full-width footer alignment when left/right drawers are open in `scss/footer.scss`, and remove unused CSS properties across `scss/footer.scss`, `scss/inputs.scss`, and `scss/menu.scss`.
+
 ## v1.0.1 (2026-10-12)
 
 * **Font Bundling**: Bundle Rawline webfonts locally (WOFF2 and WOFF formats) under SIL Open Font License 1.1 instead of loading from external CDN (`fonts.cdnfonts.com`), adhering to strict CSP and privacy standards, resolves #2.
