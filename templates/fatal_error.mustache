@@ -69,7 +69,7 @@
             <i class="fa fa-arrow-left me-2" aria-hidden="true"></i> {{backlabel}}
         </button>
         {{#continuelink}}
-            <a href="{{{continuelink}}}" class="btn btn-outline-primary px-4 py-2">
+            <a href="{{continuelink}}" class="btn btn-outline-primary px-4 py-2">
                 {{#str}} continue, core {{/str}}
             </a>
         {{/continuelink}}
@@ -86,7 +86,7 @@
                         <div class="mb-2"><strong>{{#str}} error_debug_code, theme_union_govbr {{/str}}:</strong> <code>{{debugdata.errorcode}}</code></div>
                     {{/debugdata.errorcode}}
                     {{#debugdata.moreinfourl}}
-                        <div class="mb-2"><strong>{{#str}} moreinformation, core {{/str}}:</strong> <a href="{{{debugdata.moreinfourl}}}" target="_blank" rel="noopener noreferrer">{{debugdata.moreinfourl}}</a></div>
+                        <div class="mb-2"><strong>{{#str}} moreinformation, core {{/str}}:</strong> <a href="{{debugdata.moreinfourl}}" target="_blank" rel="noopener noreferrer">{{debugdata.moreinfourl}}</a></div>
                     {{/debugdata.moreinfourl}}
                     {{#debugdata.debuginfo}}
                         <div class="mb-2"><strong>{{#str}} error_debug_info, theme_union_govbr {{/str}}:</strong> <pre class="bg-light p-2 rounded mt-1 mb-0">{{{debugdata.debuginfo}}}</pre></div>

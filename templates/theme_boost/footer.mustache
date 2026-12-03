@@ -34,10 +34,10 @@
         <div class="logo">
             <a href="{{{ config.wwwroot }}}/" aria-label="{{#str}}home, core{{/str}}">
                 {{#output.footer_has_custom_logo}}
-                    <img src="{{{ output.footer_custom_logo_url }}}" alt="{{{ output.footer_title }}}" />
+                    <img src="{{ output.footer_custom_logo_url }}" alt="{{ output.footer_title }}" />
                 {{/output.footer_has_custom_logo}}
                 {{^output.footer_has_custom_logo}}
-                    {{#output.footer_title}}<h2 class="footer-title">{{{ output.footer_title }}}</h2>{{/output.footer_title}}
+                    {{#output.footer_title}}<h2 class="footer-title">{{ output.footer_title }}</h2>{{/output.footer_title}}
                 {{/output.footer_has_custom_logo}}
             </a>
         </div>
@@ -47,14 +47,14 @@
                 {{#output.footer_columns}}
                 <div class="col-12 col-md-6 col-lg">
                     <a class="br-item header" href="javascript:void(0)">
-                        <div class="content">{{{ title }}}</div>
+                        <div class="content">{{ title }}</div>
                         <div class="support"><i class="fas fa-angle-down" aria-hidden="true"></i></div>
                     </a>
                     <div class="br-list">
                         <span class="br-divider d-md-none"></span>
                         {{#links}}
-                            <a class="br-item" href="{{{ url }}}">
-                                <div class="content">{{{ title }}}</div>
+                            <a class="br-item" href="{{ url }}">
+                                <div class="content">{{ title }}</div>
                             </a>
                         {{/links}}
                         <span class="br-divider d-md-none"></span>
@@ -83,7 +83,7 @@
                 <div class="col-12 col-sm-auto assigns text-start text-sm-end">
                     {{#output.footer_has_signature}}
                         {{#output.footer_signature_custom_urls}}
-                            <img class="ms-3 ms-sm-4 custom-signature-logo" src="{{{ url }}}" alt="{{#str}}footer_custom_logo_alt, theme_union_govbr{{/str}}">
+                            <img class="ms-3 ms-sm-4 custom-signature-logo" src="{{ url }}" alt="{{#str}}footer_custom_logo_alt, theme_union_govbr{{/str}}">
                         {{/output.footer_signature_custom_urls}}
                     {{/output.footer_has_signature}}
                 </div>

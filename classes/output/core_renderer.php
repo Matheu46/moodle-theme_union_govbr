@@ -36,6 +36,15 @@ use Throwable;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class core_renderer extends \theme_boost_union\output\core_renderer {
+    /** @var array|null Cached custom signature logo URLs for the current request. */
+    protected ?array $footersignatureurls = null;
+
+    /** @var string|null Cached custom footer logo URL for the current request. */
+    protected ?string $footercustomlogourl = null;
+
+    /** @var bool Whether the custom footer logo URL has already been resolved. */
+    protected bool $footercustomlogoresolved = false;
+
     /**
      * The method that displays fatal error messages following Gov.br DS visual standards.
      *
@@ -278,7 +287,7 @@ class core_renderer extends \theme_boost_union\output\core_renderer {
     ): array {
         global $CFG;
 
-        $custommessage = s($message);
+        $custommessage = (string)$message;
         if (empty($CFG->rolesactive)) {
             $custommessage .= ($custommessage !== '' ? ' ' : '') . get_string('installproblem', 'error');
         }
@@ -288,7 +297,7 @@ class core_renderer extends \theme_boost_union\output\core_renderer {
             'homeurl' => (new moodle_url('/'))->out(),
             'homelabel' => get_string('home', 'core'),
             'backlabel' => get_string('back', 'core'),
-            'continuelink' => (!empty($link) && !empty($CFG->rolesactive)) ? (string)$link : null,
+            'continuelink' => (!empty($link) && !empty($CFG->rolesactive)) ? $this->normalize_error_url($link) : null,
             'hasdebug' => !empty($CFG->debugdeveloper),
         ];
 
@@ -321,7 +330,7 @@ class core_renderer extends \theme_boost_union\output\core_renderer {
         if (!empty($CFG->debugdeveloper)) {
             $context['debugdata'] = [
                 'errorcode' => !empty($errorcode) ? (string)$errorcode : null,
-                'moreinfourl' => !empty($moreinfourl) ? (string)$moreinfourl : null,
+                'moreinfourl' => $this->normalize_error_url($moreinfourl),
                 'debuginfo' => !empty($debuginfo) ? s($debuginfo) : null,
                 'backtrace' => !empty($backtrace) ? format_backtrace($backtrace) : null,
                 'obbuffer' => $obbuffer !== '' ? $obbuffer : null,
@@ -332,14 +341,36 @@ class core_renderer extends \theme_boost_union\output\core_renderer {
     }
 
     /**
+     * Normalize and validate a URL passed to the fatal error renderer.
+     *
+     * @param moodle_url|string|null $url URL to normalize
+     * @return string|null Unescaped valid URL, or null when empty or invalid
+     */
+    protected function normalize_error_url($url): ?string {
+        if (empty($url)) {
+            return null;
+        }
+        if ($url instanceof moodle_url) {
+            return $url->out(false);
+        }
+        $cleaned = clean_param(trim((string)$url), PARAM_URL);
+        return $cleaned !== '' ? $cleaned : null;
+    }
+
+    /**
      * Get the URLs for the custom signature logos if uploaded.
      *
      * @return array
      */
     public function footer_signature_custom_urls(): array {
+        if ($this->footersignatureurls !== null) {
+            return $this->footersignatureurls;
+        }
+
         $urls = [];
         $syscontext = \context_system::instance();
         $fs = get_file_storage();
+        $revision = theme_get_revision();
 
         $files = $fs->get_area_files(
             $syscontext->id,
@@ -355,14 +386,15 @@ class core_renderer extends \theme_boost_union\output\core_renderer {
                 $syscontext->id,
                 'theme_union_govbr',
                 'footer_custom_signature_logo',
-                0,
+                $revision,
                 $file->get_filepath(),
                 $file->get_filename()
             );
-            $urls[] = ['url' => $url->out()];
+            $urls[] = ['url' => $url->out(false)];
         }
 
-        return $urls;
+        $this->footersignatureurls = $urls;
+        return $this->footersignatureurls;
     }
 
     /**
@@ -390,6 +422,9 @@ class core_renderer extends \theme_boost_union\output\core_renderer {
                 $headersign = 'Governo Federal';
             }
             $headersign = trim((string)$headersign);
+            if ($headersign !== '') {
+                $headersign = format_string($headersign, true, ['escape' => false]);
+            }
 
             // Parse header links.
             $linksraw = get_config('theme_union_govbr', 'govbr_header_links');
@@ -400,9 +435,13 @@ class core_renderer extends \theme_boost_union\output\core_renderer {
                     $line = trim($line);
                     if (!empty($line) && strpos($line, '|') !== false) {
                         [$title, $url] = explode('|', $line, 2);
+                        $url = clean_param(trim($url), PARAM_URL);
+                        if ($url === '') {
+                            continue;
+                        }
                         $headerlinks[] = [
-                            'title' => trim($title),
-                            'url' => trim($url),
+                            'title' => format_string(trim($title), true, ['escape' => false]),
+                            'url' => $url,
                         ];
                     }
                 }
@@ -434,7 +473,9 @@ class core_renderer extends \theme_boost_union\output\core_renderer {
     public function footer_title(): string {
         global $SITE;
         $title = get_config('theme_union_govbr', 'footer_title');
-        return !empty($title) ? format_string($title) : format_string($SITE->fullname);
+        return !empty($title)
+            ? format_string($title, true, ['escape' => false])
+            : format_string($SITE->fullname, true, ['escape' => false]);
     }
 
     /**
@@ -462,32 +503,21 @@ class core_renderer extends \theme_boost_union\output\core_renderer {
      * @return string|null
      */
     public function footer_custom_logo_url(): ?string {
-        $syscontext = \context_system::instance();
-        $fs = get_file_storage();
+        if ($this->footercustomlogoresolved) {
+            return $this->footercustomlogourl;
+        }
 
-        $files = $fs->get_area_files(
-            $syscontext->id,
-            'theme_union_govbr',
-            'footer_logo',
-            0,
-            'sortorder, itemid, filepath, filename',
-            false
-        );
+        $this->footercustomlogoresolved = true;
 
-        foreach ($files as $file) {
-            $url = \moodle_url::make_pluginfile_url(
-                $syscontext->id,
-                'theme_union_govbr',
-                'footer_logo',
-                0,
-                $file->get_filepath(),
-                $file->get_filename()
-            );
-            return $url->out();
+        $url = $this->page->theme->setting_file_url('footer_logo', 'footer_logo');
+        if (!empty($url)) {
+            $this->footercustomlogourl = $url;
+            return $this->footercustomlogourl;
         }
 
         $logo = $this->get_logo_url();
-        return $logo ? $logo->out() : null;
+        $this->footercustomlogourl = $logo ? $logo->out(false) : null;
+        return $this->footercustomlogourl;
     }
 
     /**
@@ -619,17 +649,17 @@ class core_renderer extends \theme_boost_union\output\core_renderer {
                     $columns[] = $currentcol;
                 }
                 $currentcol = [
-                    'title' => trim(substr($line, 1)),
+                    'title' => format_string(trim(substr($line, 1)), true, ['escape' => false]),
                     'links' => [],
                 ];
             } else {
                 $parts = explode('|', $line, 2);
                 $title = trim($parts[0]);
-                $url = isset($parts[1]) ? trim($parts[1]) : '';
+                $url = isset($parts[1]) ? clean_param(trim($parts[1]), PARAM_URL) : '';
 
-                if (!empty($title) && $currentcol !== null) {
+                if (!empty($title) && $url !== '' && $currentcol !== null) {
                     $currentcol['links'][] = [
-                        'title' => $title,
+                        'title' => format_string($title, true, ['escape' => false]),
                         'url' => $url,
                     ];
                 }

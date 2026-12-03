@@ -41,7 +41,7 @@ if ($ADMIN->fulltree) {
     $title = get_string('govbr_header_sign', 'theme_union_govbr');
     $description = get_string('govbr_header_sign_desc', 'theme_union_govbr');
     $default = 'Governo Federal';
-    $setting = new admin_setting_configtext($name, $title, $description, $default);
+    $setting = new admin_setting_configtext($name, $title, $description, $default, PARAM_TEXT);
     $setting->set_updatedcallback('theme_reset_all_caches');
     $settings->add($setting);
 

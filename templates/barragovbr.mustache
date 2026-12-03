@@ -51,14 +51,14 @@
                 <img src="{{{ brasil_logo_url }}}" alt="{{#str}} govbr_logo_alt, theme_union_govbr {{/str}}">
                 {{#has_govbr_header_sign}}
                 <span class="br-divider vertical"></span>
-                <div class="header-sign">{{{ govbr_header_sign }}}</div>
+                <div class="header-sign">{{ govbr_header_sign }}</div>
                 {{/has_govbr_header_sign}}
             </div>
             {{#has_header_links}}
             <!-- Desktop Links -->
             <div class="header-links d-none d-lg-flex">
                 {{#header_links}}
-                <a href="{{{ url }}}" class="br-item" target="_blank" rel="noopener noreferrer">{{{ title }}}</a>
+                <a href="{{ url }}" class="br-item" target="_blank" rel="noopener noreferrer">{{ title }}</a>
                 {{/header_links}}
             </div>
 
@@ -69,7 +69,7 @@
                 </button>
                 <div class="dropdown-menu dropdown-menu-right dropdown-menu-end" aria-labelledby="govbr-mobile-links">
                     {{#header_links}}
-                    <a class="dropdown-item" href="{{{ url }}}" target="_blank" rel="noopener noreferrer">{{{ title }}}</a>
+                    <a class="dropdown-item" href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ title }}</a>
                     {{/header_links}}
                 </div>
             </div>
