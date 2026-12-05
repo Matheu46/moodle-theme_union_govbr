@@ -62,6 +62,11 @@ class core_renderer extends \theme_boost_union\output\core_renderer {
         $output = '';
         $obbuffer = '';
 
+        // Do not display the navigation footer when encountering an error (Moodle 5.3+).
+        if (method_exists($this->page, 'set_show_navigation_footer')) {
+            $this->page->set_show_navigation_footer(false);
+        }
+
         $errorcategory = $this->categorize_error((string)$errorcode, is_array($backtrace) ? $backtrace : []);
 
         if ($this->has_started()) {
