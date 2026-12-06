@@ -24,10 +24,10 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version      = 2026120300;
+$plugin->version      = 2026120600;
 $plugin->requires     = 2025041400; // Moodle 5.0.
 $plugin->component    = 'theme_union_govbr';
-$plugin->release      = 'v1.0.2';
+$plugin->release      = 'v1.0.3';
 $plugin->maturity     = MATURITY_STABLE;
 $plugin->dependencies = [
     'theme_boost_union' => 2025041400, // Boost Union for Moodle 5.0+.

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## v1.0.3 (2026-12-06)
+
+* **Fatal Error Navigation Footer**: Suppress the sticky navigation footer on fatal error pages in Moodle 5.3+ via `$this->page->set_show_navigation_footer(false)` (guarded with `method_exists()` for Moodle 5.0–5.2 compatibility).
+* **Dependencies**: Update `theme_boost_union` minimum dependency in `version.php` from `2024041600` (Moodle 4.4) to `2025041400` (Moodle 5.0+).
+* **Testing & CI**: Add PHPUnit unit tests for `theme_union_govbr\output\core_renderer` (`tests/core_renderer_test.php`) and install `moodle-theme_boost_union` in the GitHub Actions CI workflow before running checks.
+
 ## v1.0.2 (2026-12-03)
 
 * **Template Escaping & URL Validation**: Properly escape admin-configured header/footer text and titles in `templates/barragovbr.mustache` and `templates/theme_boost/footer.mustache` (using `format_string(..., true, ['escape' => false])` with Mustache `{{ }}`), validate header and footer column URLs with `PARAM_URL`, and set `PARAM_TEXT` on `govbr_header_sign`.
