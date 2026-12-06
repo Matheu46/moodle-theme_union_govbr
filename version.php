@@ -30,5 +30,5 @@ $plugin->component    = 'theme_union_govbr';
 $plugin->release      = 'v1.0.2';
 $plugin->maturity     = MATURITY_STABLE;
 $plugin->dependencies = [
-    'theme_boost_union' => 2024041600,
+    'theme_boost_union' => 2025041400, // Boost Union for Moodle 5.0+.
 ];
