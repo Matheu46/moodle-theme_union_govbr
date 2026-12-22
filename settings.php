@@ -194,4 +194,36 @@ if ($ADMIN->fulltree) {
     $setting = new admin_setting_configtextarea($name, $title, $description, $default, PARAM_RAW);
     $setting->set_updatedcallback('theme_reset_all_caches');
     $settings->add($setting);
+
+    // Heading: Login Page Settings.
+    $settings->add(new admin_setting_heading(
+        'theme_union_govbr_login_heading',
+        get_string('login_heading', 'theme_union_govbr'),
+        get_string('login_heading_desc', 'theme_union_govbr')
+    ));
+
+    // Setting: Login Page Illustration.
+    require_once($CFG->dirroot . '/theme/union_govbr/locallib.php');
+    $choices = [];
+    foreach (array_keys(theme_union_govbr_get_login_illustrations()) as $key) {
+        $choices[$key] = get_string('login_illustration_' . $key, 'theme_union_govbr');
+    }
+    $choices['none'] = get_string('login_illustration_none', 'theme_union_govbr');
+
+    $name = 'theme_union_govbr/login_illustration';
+    $title = get_string('login_illustration', 'theme_union_govbr');
+    $description = get_string('login_illustration_desc', 'theme_union_govbr');
+    $default = 'default';
+    $setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
+    $setting->set_updatedcallback('theme_reset_all_caches');
+    $settings->add($setting);
+
+    // Setting: Login Page Background Color override.
+    $name = 'theme_union_govbr/login_bgcolor';
+    $title = get_string('login_bgcolor', 'theme_union_govbr');
+    $description = get_string('login_bgcolor_desc', 'theme_union_govbr');
+    $default = '';
+    $setting = new admin_setting_configcolourpicker($name, $title, $description, $default);
+    $setting->set_updatedcallback('theme_reset_all_caches');
+    $settings->add($setting);
 }

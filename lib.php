@@ -256,9 +256,41 @@ function theme_union_govbr_get_extra_scss($theme) {
     global $CFG;
 
     require_once($CFG->dirroot . '/theme/boost_union/lib.php');
+    require_once($CFG->dirroot . '/theme/union_govbr/locallib.php');
 
     // Start with Boost Union's extra SCSS.
     $scss = theme_boost_union_get_extra_scss($theme);
+
+    // Apply the selected login page illustration and background color (side-by-side and legacy).
+    $illustration = get_config('theme_union_govbr', 'login_illustration');
+    if ($illustration === false || $illustration === '') {
+        $illustration = 'default';
+    }
+
+    $illustrations = theme_union_govbr_get_login_illustrations();
+    $selectors = 'body.pagelayout-login:not(.loginbackgroundimage) #page .login-layout-left, ' .
+        'body.pagelayout-login.theme_boost_union-loginarrangement-legacy:not(.loginbackgroundimage) #page';
+
+    $custombgcolor = trim((string) get_config('theme_union_govbr', 'login_bgcolor'));
+    if ($custombgcolor !== '' && preg_match('/^#[0-9a-fA-F]{3,8}$/', $custombgcolor)) {
+        $bgcolor = $custombgcolor;
+    } else if (isset($illustrations[$illustration]['bgcolor'])) {
+        $bgcolor = $illustrations[$illustration]['bgcolor'];
+    } else {
+        $bgcolor = '#dbe8fb';
+    }
+
+    if ($illustration === 'none' || !isset($illustrations[$illustration])) {
+        $bgimage = 'none';
+    } else {
+        $pixpath = $illustrations[$illustration]['pix'];
+        $bgimage = "url('[[pix:theme|{$pixpath}]]')";
+    }
+
+    $scss .= "\n{$selectors} {\n";
+    $scss .= "    background-color: {$bgcolor};\n";
+    $scss .= "    background-image: {$bgimage};\n";
+    $scss .= "}\n";
 
     return $scss;
 }
