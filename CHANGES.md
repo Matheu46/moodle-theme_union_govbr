@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## v1.0.4 (2026-12-22)
+
+* **Login Page Illustration Selector**: Add a new **Login Page Settings** section in `settings.php` with a `login_illustration` selector (`default`, `connectivity`, `education`, `community`, `digital`, and `none`) registered via `theme_union_govbr_get_login_illustrations()` in `locallib.php` and injected dynamically in `theme_union_govbr_get_extra_scss()`.
+* **New Transparent Gov.br Illustrations**: Add `login2.png` (connectivity) and three transparent PNG illustrations inspired by the Gov.br Design System (`education.png`, `community.png`, `digital.png`) under `pix/illustrations/login/`.
+* **Login Page Background Color**: Add per-illustration default background colors (e.g. `#fff5dc` for `connectivity`, `#dbe8fb` for Gov.br blue illustrations) and an optional `login_bgcolor` color picker setting allowing administrators to override the login background color.
+* **Legacy Login Arrangement Fix**: Target `#page` in `scss/signin.scss` and `lib.php` for Boost Union's legacy login arrangement so the illustration and background color are no longer hidden behind Boost Union's opaque `#page` gradient.
+* **Default Favicon**: Add `pix/favicon.ico` (copied from `theme_boost_union`) so the site displays a default Moodle favicon instead of none when no custom favicon is configured.
+
 ## v1.0.3 (2026-12-06)
 
 * **Fatal Error Navigation Footer**: Suppress the sticky navigation footer on fatal error pages in Moodle 5.3+ via `$this->page->set_show_navigation_footer(false)` (guarded with `method_exists()` for Moodle 5.0–5.2 compatibility).
