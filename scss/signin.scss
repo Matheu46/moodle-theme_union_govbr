@@ -388,11 +388,14 @@
 }
 
 // --------------------------------------------------------------------------
-// Gov.br DS Login Page Decorative Panel (.login-layout-left)
+// Gov.br DS Login Page Decorative Panel (.login-layout-left & legacy #page)
 // --------------------------------------------------------------------------
 // Apply the Gov.br DS illustration as the default background when the admin
 // has NOT uploaded a custom background image in Boost Union settings.
-body.pagelayout-login:not(.loginbackgroundimage) #page .login-layout-left {
+// In legacy arrangement, target #page to override Boost Union's opaque #page gradient
+// and avoid Boost Union's `body.pagelayout-login { background-image: none !important; }`.
+body.pagelayout-login:not(.loginbackgroundimage) #page .login-layout-left,
+body.pagelayout-login.theme_boost_union-loginarrangement-legacy:not(.loginbackgroundimage) #page {
     background-color: var(--color-primary-pastel-02, #dbe8fb);
     background-image: url('[[pix:theme|illustrations/login/login]]');
     background-repeat: no-repeat;
@@ -404,13 +407,4 @@ body.pagelayout-login:not(.loginbackgroundimage) #page .login-layout-left {
 body.pagelayout-login #page .login-layout-left::after {
     display: none;
     content: none;
-}
-
-// When Boost Union's legacy layout is active and no custom image is set, apply the same background cleanly.
-body.pagelayout-login.theme_boost_union-loginarrangement-legacy:not(.loginbackgroundimage) {
-    background-color: var(--color-primary-pastel-02, #dbe8fb);
-    background-image: url('[[pix:theme|illustrations/login/login]]');
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: contain;
 }

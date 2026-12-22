@@ -22,5 +22,36 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-/* This file is empty by purpose.
-   You can add your local theme helper functions here. */
+/**
+ * Returns the map of available built-in login page illustrations.
+ *
+ * Keys are stored in the `login_illustration` setting. Each entry contains:
+ * - `pix`: pix path relative to `theme_union_govbr/pix/`
+ * - `bgcolor`: default background color when no custom color is configured
+ *
+ * @return array<string, array{pix: string, bgcolor: string}>
+ */
+function theme_union_govbr_get_login_illustrations(): array {
+    return [
+        'default' => [
+            'pix' => 'illustrations/login/login',
+            'bgcolor' => '#dbe8fb',
+        ],
+        'connectivity' => [
+            'pix' => 'illustrations/login/login2',
+            'bgcolor' => '#fff5dc',
+        ],
+        'education' => [
+            'pix' => 'illustrations/login/education',
+            'bgcolor' => '#dbe8fb',
+        ],
+        'community' => [
+            'pix' => 'illustrations/login/community',
+            'bgcolor' => '#dbe8fb',
+        ],
+        'digital' => [
+            'pix' => 'illustrations/login/digital',
+            'bgcolor' => '#dbe8fb',
+        ],
+    ];
+}
