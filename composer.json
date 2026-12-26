@@ -1,0 +1,32 @@
+{
+    "name": "matheu46/moodle-theme_union_govbr",
+    "description": "Moodle child theme based on Boost Union that adapts Moodle to the Brazilian Federal Government's GovBR Design System (GovBR DS).",
+    "type": "moodle-theme",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/Matheu46/moodle-theme_union_govbr",
+    "keywords": [
+        "moodle",
+        "moodle-theme",
+        "theme",
+        "boost-union",
+        "govbr",
+        "govbr-ds",
+        "design-system"
+    ],
+    "authors": [
+        {
+            "name": "Matheus Mathias",
+            "homepage": "https://github.com/Matheu46"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/Matheu46/moodle-theme_union_govbr/issues",
+        "source": "https://github.com/Matheu46/moodle-theme_union_govbr"
+    },
+    "require": {
+        "composer/installers": "^1.0 || ^2.0"
+    },
+    "extra": {
+        "installer-name": "union_govbr"
+    }
+}
